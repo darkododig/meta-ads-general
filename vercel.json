@@ -1,6 +1,22 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/meta-ads.html", "permanent": false }
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "meta-ads-general.vercel.app" }],
+      "missing": [{ "type": "header", "key": "x-forwarded-host", "value": "programs.wisevu.com" }],
+      "destination": "https://programs.wisevu.com/meta-ads-general/meta-ads.html",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "meta-ads-general.vercel.app" }],
+      "missing": [{ "type": "header", "key": "x-forwarded-host", "value": "programs.wisevu.com" }],
+      "destination": "https://programs.wisevu.com/meta-ads-general/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/meta-ads.html" }
   ],
   "headers": [
     {
