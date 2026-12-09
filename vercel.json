@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/", "destination": "/meta-ads.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
